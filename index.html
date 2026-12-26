@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age Calculator — exact age in years, months and days</title>
+<meta name="description" content="Find your exact age in years, months and days, your age in the Hijri calendar, how many days until your next birthday, or the difference between any two dates. Free and private.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Age Calculator</h1><p>Exact age, Hijri age and the days between dates</p></header>
+<main>
+<section class="card">
+  <div class="row"><label class="field">Date of birth (or start date)<input id="from" type="date"></label><label class="field">Age on (or end date)<input id="to" type="date"></label><button type="button" id="todayBtn">Today</button></div>
+  <p id="err" class="note" aria-live="polite"></p>
+  <div id="out" hidden>
+    <p class="age" id="age" aria-live="polite"></p>
+    <div class="grid4" id="totals"></div>
+    <h2>Next birthday</h2><p id="next"></p>
+    <h2>Hijri age</h2><p id="hijri"></p>
+    <p class="note">Hijri dates use the standard arithmetic (tabular) calendar and can differ by a day or two from the moon-sighting date announced in your country.</p>
+  </div>
+</section>
+<section class="card"><h2>Add or subtract days</h2><div class="row"><label class="field">Date<input id="base" type="date"></label><label class="field">Days (use − for before)<input id="n" type="number" value="90"></label></div><p id="added" aria-live="polite"></p></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/age-calculator">Source on GitHub</a> · MIT · Nothing you enter leaves this page.</footer>
+<script src="age.js"></script><script src="app.js"></script>
+</body></html>

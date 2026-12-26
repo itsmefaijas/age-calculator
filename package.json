@@ -1,0 +1,1 @@
+{ "name": "age-calculator", "version": "1.0.0", "private": true, "description": "Exact age, Hijri age, next birthday and date difference calculator", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
