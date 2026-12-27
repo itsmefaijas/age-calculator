@@ -18,3 +18,19 @@ test('hijri', () => {
   assert.deepEqual(A.toHijri('2023-03-23'), { y: 1444, m: 9, d: 1 });
   const h = A.hijriAge('1995-06-15', '2026-12-26'); assert.equal(h.years, 32); // lunar years are shorter
 });
+test('add periods and working days', () => {
+  assert.equal(A.addPeriod('2026-01-31', 0, 1, 0), '2026-02-28'); assert.equal(A.addPeriod('2024-02-29', 1, 0, 0), '2025-02-28'); assert.equal(A.addPeriod('2026-12-27', 2, 3, 10), '2029-04-06'); assert.equal(A.addPeriod('2026-03-31', 0, -1, 0), '2026-02-28');
+  // Sun Dec 27 2026 .. Sun Jan 3 2027 (7 days), Fri+Sat off = 5
+  assert.equal(A.workdays('2026-12-27', '2027-01-03', [5, 6]), 5); assert.equal(A.workdays('2026-12-27', '2027-01-03', [0, 6]), 5); assert.equal(A.workdays('2027-01-03', '2026-12-27', [5]), -6);
+});
+test('milestones, planets, signs, stats', () => {
+  const m = A.milestones('1995-06-15'); assert.ok(m.some(x => x.label === '10,000 days old' && x.date === '2022-10-31')); assert.ok(m.some(x => x.label === '1 billion seconds old' && x.date === '2027-02-21'));
+  assert.equal(A.planets(365.25)[2].age, 0.53); assert.equal(A.zodiac('1995-06-15'), 'Gemini'); assert.equal(A.zodiac('1990-12-25'), 'Capricorn'); assert.equal(A.zodiac('1990-01-19'), 'Capricorn'); assert.equal(A.zodiac('1990-01-20'), 'Aquarius');
+  assert.equal(A.chinese(2024), 'Dragon'); assert.equal(A.chinese(1995), 'Pig');
+  const s = A.lifeStats(1); assert.equal(s.heartbeats, 115200); assert.equal(s.fullMoons, 0);
+});
+test('hijri round trip and hijri birthday, family list', () => {
+  ['2026-12-26', '2023-03-23', '1995-06-15', '2000-02-29'].forEach(d => { const h = A.toHijri(d); assert.equal(A.fromHijri(h.y, h.m, h.d), d); });
+  const n = A.nextHijriBirthday('1995-06-15', '2026-12-27'); assert.ok(n.date >= '2026-12-27' && n.inDays <= 355); assert.equal(n.turning, A.toHijri(n.date).y - A.toHijri('1995-06-15').y);
+  const up = A.upcoming([{ name: 'A', dob: '1990-06-01' }, { name: 'B', dob: '2010-01-05' }], '2026-12-27'); assert.deepEqual(up.map(x => x.name), ['B', 'A']); assert.equal(up[0].age, 16);
+});

@@ -21,12 +21,19 @@
   <div id="out" hidden>
     <p class="age" id="age" aria-live="polite"></p>
     <div class="grid4" id="totals"></div>
+    <p id="born" class="born"></p>
     <h2>Next birthday</h2><p id="next"></p>
-    <h2>Hijri age</h2><p id="hijri"></p>
+    <h2>Hijri age</h2><p id="hijri"></p><p id="hnext"></p>
+    <h2>Your life in numbers</h2><div class="grid4" id="life"></div><p class="note small">Rough numbers: 80 heartbeats and 16 breaths a minute, 8 hours of sleep a day.</p>
+    <h2>Your age on other planets</h2><div class="grid4" id="planets"></div>
+    <h2>Milestones</h2><ul id="miles" class="miles"></ul>
+    <div class="row"><label class="field">Working days between the dates<select id="wk"><option value="5,6">Fri–Sat weekend (Oman, Saudi, Qatar, Kuwait, Bahrain)</option><option value="6,0">Sat–Sun weekend (UAE, India, most countries)</option><option value="5">Friday only</option><option value="0">Sunday only</option></select></label></div><p id="wdays"></p>
+    <button type="button" id="copySum">Copy a summary</button> <span id="cmsg" class="note"></span>
     <p class="note">Hijri dates use the standard arithmetic (tabular) calendar and can differ by a day or two from the moon-sighting date announced in your country.</p>
   </div>
 </section>
-<section class="card"><h2>Add or subtract days</h2><div class="row"><label class="field">Date<input id="base" type="date"></label><label class="field">Days (use − for before)<input id="n" type="number" value="90"></label></div><p id="added" aria-live="polite"></p></section>
+<section class="card"><h2>Add or subtract time</h2><div class="row"><label class="field">Date<input id="base" type="date"></label><label class="field">Years<input id="ny" type="number" value="0"></label><label class="field">Months<input id="nm" type="number" value="0"></label><label class="field">Days (use − for before)<input id="n" type="number" value="90"></label></div><p id="added" aria-live="polite"></p><p class="note small">Handy for visa, passport, notice period and warranty dates. Month ends are kept: 31 January + 1 month = 28 or 29 February.</p></section>
+<section class="card"><h2>Family and friends' birthdays</h2><form id="pf" class="row"><input id="pName" placeholder="Name" aria-label="Name" maxlength="40"><input id="pDob" type="date" aria-label="Date of birth"><button type="submit">Add</button></form><ul id="people" class="people"></ul><p class="note small">Saved only in this browser.</p></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/age-calculator">Source on GitHub</a> · MIT · Nothing you enter leaves this page. · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="age.js"></script><script src="app.js"></script>
